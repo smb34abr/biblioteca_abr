@@ -324,73 +324,76 @@
             <div class="card-body">
 
               <form action="insert_libros.php" method="POST">
-                <div class="form-group">
+
+                <div class="form-group mb-5">
                   <label for="titulo">Título</label>
                   <input type="text" name="titulo" id="titulo" class="form-control" autofocus>
                 </div>
-                <div class="form-group">
+
+                <div class="form-group mb-5">
                   <label for="isbn">ISBN</label>
                   <input type="text" name="isbn" id="isbn" class="form-control">
                 </div>
-                <div class="form-group">
+
+                <div class="form-group mb-5">
                   <label for="fecha_publicacion">Fecha de publicación</label>
                   <input type="number" name="fecha_publicacion" id="fecha_publicacion" class="form-control">
                 </div>
 
-                <div class="form-group">
+                <div class="form-group mb-5">
                   <label for="id_escritor">Escritor</label>
-                  
+
                   <select name="id_escritor" id="id_escritor" class="form-control form-select">
                     <option disabled>--Selecciona un escritor--</option>
 
                     <?php
-                                $sql = $conexion->query(
-                                    "SELECT * FROM escritores ORDER BY nombre_escritor ASC",
-                                );
-                                while ($resultado = $sql->fetch_assoc()) {
-                                    echo '<option value="' .
-                                        $resultado["id_escritor"] .
-                                        '">' .
-                                        $resultado["nombre_escritor"] .
-                                        " " .
-                                        $resultado["apellido"] .
-                                        "</option>";
-                                }
-                                ?>
+                    $sql = $conexion->query(
+                        "SELECT * FROM escritores ORDER BY nombre_escritor ASC",
+                    );
+                    while ($resultado = $sql->fetch_assoc()) {
+                        echo '<option value="' .
+                            $resultado["id_escritor"] .
+                            '">' .
+                            $resultado["nombre_escritor"] .
+                            " " .
+                            $resultado["apellido"] .
+                            "</option>";
+                    }
+                    ?>
 
                   </select>
                 </div>
-                <div class="form-group">
 
+                <div class="form-group mb-5">
                   <label for="id_editorial">Editorial</label>
-
                   <select name="id_editorial" id="id_editorial" class="form-control form-select">
                     <option disabled>--Selecciona una editorial--</option>
-                    
+
                     <?php
-                            $sql = $conexion->query(
-                                "SELECT * FROM editorial ORDER BY nombre_editorial ASC",
-                            );
-                            while ($resultado = $sql->fetch_assoc()) {
-                                echo '<option value="' .
-                                    $resultado["id_editorial"] .
-                                    '">' .
-                                    $resultado["nombre_editorial"] .
-                                    "</option>";
-                            }
-                            ?>
+                    $sql = $conexion->query(
+                        "SELECT * FROM editorial ORDER BY nombre_editorial ASC",
+                    );
+                    while ($resultado = $sql->fetch_assoc()) {
+                        echo '<option value="' .
+                            $resultado["id_editorial"] .
+                            '">' .
+                            $resultado["nombre_editorial"] .
+                            "</option>";
+                    }
+                    ?>
                   </select>
 
                 </div>
-                <div class="form-group">
+                <div class="form-group mb-5">
                   <label for="existencias">Existencias</label>
                   <input type="number" name="existencias" id="existencias" class="form-control">
                 </div>
-                <div class="form-group">
+
+                <div class="form-group mb-5">
                   <label for="existencias">Precio</label>
                   <input type="number" name="precio" id="precio" class="form-control">
                 </div>
-                <button type="submit" class="btn btn-primary mt-3" >Guardar</button>
+                <button type="submit" class="btn btn-primary mt-3">Guardar</button>
                 <a href="index.php" class="btn btn-secondary mt-3">Cancelar</a>
               </form>
 

@@ -325,50 +325,62 @@
 
               <form action="insert_prestamo.php" method="POST"> <!--insert_escritor.php-->
 
-                <div class="form-group">
+                <div class="form-group mb-5">
                   <label for="id_libro">Nombre del libro a prestar</label>
 
                   <select name="id_libro" id="id_libro" class="form-control form-select">
                     <option disabled>-- Selecciona un libro --</option>
                     <?php
-                    
-                    $sql = $conexion->query("SELECT * FROM libros ORDER BY titulo ASC");
+                    $sql = $conexion->query(
+                        "SELECT * FROM libros ORDER BY titulo ASC",
+                    );
                     while ($resultado = $sql->fetch_assoc()) {
-                      echo '<option value="' . $resultado['id_libro'] . '">' . $resultado['titulo'] . '</option>';
+                        echo '<option value="' .
+                            $resultado["id_libro"] .
+                            '">' .
+                            $resultado["titulo"] .
+                            "</option>";
                     }
                     ?>
                   </select>
                 </div>
 
-                <div class="form-group mt-3">
+                <div class="form-group mb-5">
                   <label for="id_usuario">Nombre del usuario</label>
                   <select name="id_usuario" id="id_usuaario" class="form-control form-select">
                     <option disabled>-- Selecciona un usuario --</option>
-                    <?php                  
-
-                    $sql = $conexion->query("SELECT * FROM usuarios ORDER BY nombre ASC");
+                    <?php
+                    $sql = $conexion->query(
+                        "SELECT * FROM usuarios ORDER BY nombre ASC",
+                    );
                     while ($resultado = $sql->fetch_assoc()) {
-                      echo '<option value="' . $resultado['id_usuario'] . '">' . $resultado['nombre'] . " ". $resultado['apellido'] .'</option>';
+                        echo '<option value="' .
+                            $resultado["id_usuario"] .
+                            '">' .
+                            $resultado["nombre"] .
+                            " " .
+                            $resultado["apellido"] .
+                            "</option>";
                     }
                     ?>
                   </select>
                 </div>
-                
-                <div class="form-group mt-3">
+
+                <div class="form-group mb-5">
                   <label for="fecha_prestamo">Fecha de préstamo</label>
                   <input type="date" name="fecha_prestamo" id="fecha_prestamo" class="form-control" required>
                 </div>
 
-                <div class="form-group mt-3">
+                <div class="form-group mb-5">
                   <label for="fecha_devolucion">Fecha de devolución</label>
                   <input type="date" name="fecha_devolucion" id="fecha_devolucion" class="form-control" required>
                 </div>
 
-                 <div class="form-group mt-3">
+                 <div class="form-group mb-5">
                   <label for="fecha_devolucion_real">Fecha devolución real</label>
                   <input type="date" name="fecha_devolucion_real" id="fecha_devolucion_real" class="form-control" required>
                 </div>
-                
+
                 <button type="submit" class="btn btn-primary mt-3">Guardar</button>
                 <a href="prestamo.php" class="btn btn-secondary mt-3">Cancelar</a>
 

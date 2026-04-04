@@ -6,8 +6,8 @@
 
 <head>
   <?php
-    include_once('include/head.php');
-    include_once('config/conexion.php');
+  include_once "include/head.php";
+  include_once "config/conexion.php";
   ?>
 </head>
 <!-- [Head] end -->
@@ -27,7 +27,7 @@
   <!-- [ Pre-loader ] End -->
 
   <!-- [ Sidebar Menu ] start -->
-  <?php require_once('include/menu.php'); ?>
+  <?php require_once "include/menu.php"; ?>
   <!-- [ Sidebar Menu ] end -->
 
   <!-- [ Header Topbar ] start -->
@@ -297,7 +297,7 @@
       <div class="page-header">
         <div class="page-block">
           <div class="page-header-title">
-            
+
           </div>
           <ul class="breadcrumb">
             <li class="breadcrumb-item"><a href="index.php">Incio</a></li>
@@ -318,7 +318,7 @@
             <div class="card-header flex justify-between items-center">
               <h3>Relación de editoriales</h3>
               <a href="form_editorial.php" class="btn bg-primary-700 mb-2">
-              <h4 class="mb-0 font-medium" title="Nuevo editorial" style="color: white;">Nueva</h4>              
+              <h4 class="mb-0 font-medium" title="Nuevo editorial" style="color: white;">Nueva</h4>
             </a>
             </div>
             <div class="card-body">
@@ -334,32 +334,36 @@
                 <tbody>
 
                   <?php
-                        require_once('config/conexion.php');
-                        $sql = $conexion->query("SELECT * FROM editorial");
-                    
-                        while ($resultado = $sql->fetch_assoc()) {
-                  ?>
+                  require_once "config/conexion.php";
+                  $sql = $conexion->query("SELECT * FROM editorial");
+
+                  while ($resultado = $sql->fetch_assoc()) { ?>
 
                   <tr>
                     <td>
-                      <?php echo $resultado['id_editorial'] ?>
+                      <?php echo $resultado["id_editorial"]; ?>
                     </td>
                     <td>
-                      <?php echo $resultado['nombre_editorial'] ?>
+                      <?php echo $resultado["nombre_editorial"]; ?>
                     </td>
                     <td>
-                      <?php echo $resultado['pais'] ?>
+                      <?php echo $resultado["pais"]; ?>
                     </td>
                     <td>
-                      <a href="form_editoriales.php?id_editorial=<?php echo $resultado['id_editorial'] ?>"
-                        class="btn btn-warning">
+                      <a href="form_editoriales.php?id_editorial=<?php echo $resultado[
+                          "id_editorial"
+                      ]; ?>"
+                        class="badge bg-success-700 text-white">
                         <i class="fa-solid fa-pencil"></i>
                       </a>
-                      <a href="delete_editoriales.php?id_editorial=<?php echo $resultado['id_editorial'] ?>"
-                        class="btn btn-danger"> <i class="fa-solid fa-trash"></i></a>
+                      <a href="delete_editoriales.php?id_editorial=<?php echo $resultado[
+                          "id_editorial"
+                      ]; ?>"
+                        class="badge bg-danger-600 text-white"> <i class="fa-solid fa-trash"></i></a>
                     </td>
                   </tr>
-                  <?php } ?>
+                  <?php }
+                  ?>
 
                 </tbody>
               </table>
@@ -395,7 +399,7 @@
   </footer>
 
   <!-- Required Js -->
-  <?php require_once('include/footer.php'); ?>
+  <?php require_once "include/footer.php"; ?>
 
   <div class="floting-button fixed bottom-[50px] right-[30px] z-[1030]">
   </div>

@@ -324,15 +324,15 @@
             <div class="card-body">
 
               <form action="insert_escritor.php" method="POST"> <!--insert_escritor.php-->
-                <div class="form-group">
+                <div class="form-group mb-5">
                   <label for="nombre_escritor">Nombre del escritor</label>
                   <input type="text" name="nombre_escritor" id="titulo" class="form-control">
                 </div>
-                <div class="form-group">
+                <div class="form-group mb-5">
                   <label for="apellido">Apellidos del escritor</label>
                   <input type="text" name="apellido" id="apellido" class="form-control">
                 </div>
-                <div class="form-group">
+                <div class="form-group mb-5">
                   <label for="nacionalidad">Nacionalidad</label>
                   <input type="text" name="nacionalidad" id="apellido" class="form-control">
                 </div>

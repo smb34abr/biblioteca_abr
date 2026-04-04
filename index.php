@@ -5,9 +5,11 @@
 <!-- [Head] start -->
 <head>
   <?php
-      include_once "include/head.php";
-      include_once "config/conexion.php";
-    ?>
+  include_once "include/head.php";
+  include_once "config/conexion.php";
+
+  $sql = "SELECT * FROM escritores";
+  ?>
 </head>
 <!-- [Head] end -->
 
@@ -315,7 +317,11 @@
                 <h3 class="font-light flex items-center mb-0">
                   <!-- <i class="feather icon-arrow-up text-success-500 text-[30px] mr-1.5"></i> -->
                   $
-                  <?php $sql = $conexion->query("SELECT SUM(precio) FROM libros"); $resultado = $sql->fetch_assoc(); echo number_format($resultado['SUM(precio)']). '.00'; ?>
+                  <?php
+                  $sql = $conexion->query("SELECT SUM(precio) FROM libros");
+                  $resultado = $sql->fetch_assoc();
+                  echo number_format($resultado["SUM(precio)"]) . ".00";
+                  ?>
                 </h3>
                 <!-- <p class="mb-0">67%</p> -->
               </div>
@@ -336,7 +342,13 @@
               <div class="flex items-center justify-between gap-3 flex-wrap">
                 <h3 class="font-light flex items-center mb-0">
                   <!-- <i class="feather icon-arrow-down text-danger-500 text-[30px] mr-1.5"></i> -->
-                  <?php $sql = $conexion->query("SELECT SUM(existencias) FROM libros"); $resultado = $sql->fetch_assoc(); echo $resultado['SUM(existencias)']; ?>
+                  <?php
+                  $sql = $conexion->query(
+                      "SELECT SUM(existencias) FROM libros",
+                  );
+                  $resultado = $sql->fetch_assoc();
+                  echo $resultado["SUM(existencias)"];
+                  ?>
                 </h3>
                 <!-- <p class="mb-0">36%</p> -->
               </div>
@@ -357,7 +369,11 @@
               <div class="flex items-center justify-between gap-3 flex-wrap">
                 <h3 class="font-light flex items-center mb-0">
                   <!-- <i class="feather icon-arrow-up text-success-500 text-[30px] mr-1.5"></i> -->
-                  <?php $sql = $conexion->query("SELECT SUM(estado) FROM escritores"); $resultado = $sql->fetch_assoc(); echo $resultado['SUM(estado)']; ?>
+                  <?php
+                  $sql = $conexion->query("SELECT SUM(estado) FROM escritores");
+                  $resultado = $sql->fetch_assoc();
+                  echo $resultado["SUM(estado)"];
+                  ?>
                 </h3>
                 <!-- <p class="mb-0">80%</p> -->
               </div>
@@ -368,90 +384,36 @@
             </div>
           </div>
         </div>
-       
+
           <div class="col-span-12 xl:col-span-12 md:col-span-12">
           <div class="card table-card">
             <div class="card-header">
-              <h4>Cumpleaños del mes de:  
-                <?php 
-                  $fecha = new DateTime();
-                  $formateador = new IntlDateFormatter('es_ES', IntlDateFormatter::NONE, IntlDateFormatter::NONE, null, null, 'MMMM');
-                  echo ucfirst($formateador->format($fecha));
+              <h4>Cumpleaños del mes de:
+                <?php
+                $fecha = new DateTime();
+                $formateador = new IntlDateFormatter(
+                    "es_ES",
+                    IntlDateFormatter::NONE,
+                    IntlDateFormatter::NONE,
+                    null,
+                    null,
+                    "MMMM",
+                );
+                echo ucfirst($formateador->format($fecha));
                 ?>
               </h4>
             </div>
+            <?php  ?>
             <div class="card-body">
               <div class="table-responsive">
                 <table class="table table-hover">
                   <tbody>
-                    <tr>
-                      <td>
+                    <?php
+                    $sql = $conexion->query("SELECT *
+                        FROM escritores
+                        WHERE MONTH(fecha_nacimiento) = MONTH(CURRENT_DATE)");
 
-                      </td>
-                    </tr>
-
-                    <tr class="unread">
-                      <td>
-                        <img class="rounded-full max-w-10" style="width: 40px" src="assets/images/user/avatar-1.jpg"
-                          alt="activity-user" />
-                      </td>
-                      <td>
-                        <h6 class="mb-1">Isabella Christensen</h6>
-                        <p class="m-0">Lorem Ipsum is simply dummy text of…</p>
-                      </td>
-                      <td>
-                        <h6 class="text-muted">
-                          <i class="fas fa-circle text-success text-[10px] ltr:mr-4 rtl:ml-4"></i>
-                          11 MAY 12:56
-                        </h6>
-                      </td>
-                      <td>
-                        <a href="#!" class="badge bg-theme-bg-2 text-white text-[12px] mx-2">Reject</a>
-                        <a href="#!" class="badge bg-theme-bg-1 text-white text-[12px]">Approve</a>
-                      </td>
-                    </tr>
-
-                    <tr class="unread">
-                      <td>
-                        <img class="rounded-full max-w-10" style="width: 40px" src="assets/images/user/avatar-2.jpg"
-                          alt="activity-user" />
-                      </td>
-                      <td>
-                        <h6 class="mb-1">Mathilde Andersen</h6>
-                        <p class="m-0">Lorem Ipsum is simply dummy text of…</p>
-                      </td>
-                      <td>
-                        <h6 class="text-muted">
-                          <i class="fas fa-circle text-danger text-[10px] ltr:mr-4 rtl:ml-4"></i>
-                          11 MAY 10:35
-                        </h6>
-                      </td>
-                      <td>
-                        <a href="#!" class="badge bg-theme-bg-2 text-white text-[12px] mx-2">Reject</a>
-                        <a href="#!" class="badge bg-theme-bg-1 text-white text-[12px]">Approve</a>
-                      </td>
-                    </tr>
-
-                    <tr class="unread">
-                      <td>
-                        <img class="rounded-full max-w-10" style="width: 40px" src="assets/images/user/avatar-3.jpg"
-                          alt="activity-user" />
-                      </td>
-                      <td>
-                        <h6 class="mb-1">Karla Sorensen</h6>
-                        <p class="m-0">Lorem Ipsum is simply dummy text of…</p>
-                      </td>
-                      <td>
-                        <h6 class="text-muted">
-                          <i class="fas fa-circle text-success text-[10px] ltr:mr-4 rtl:ml-4"></i>
-                          9 MAY 17:38
-                        </h6>
-                      </td>
-                      <td>
-                        <a href="#!" class="badge bg-theme-bg-2 text-white text-[12px] mx-2">Reject</a>
-                        <a href="#!" class="badge bg-theme-bg-1 text-white text-[12px]">Approve</a>
-                      </td>
-                    </tr>
+                    while ($resultado = $sql->fetch_assoc()) { ?>
 
                     <tr class="unread">
                       <td>
@@ -459,48 +421,35 @@
                           alt="activity-user" />
                       </td>
                       <td>
-                        <h6 class="mb-1">Ida Jorgensen</h6>
-                        <p class="m-0">Lorem Ipsum is simply dummy text of…</p>
-                      </td>
-                      <td>
-                        <h6 class="text-muted f-w-300">
-                          <i class="fas fa-circle text-danger text-[10px] ltr:mr-4 rtl:ml-4"></i>
-                          19 MAY 12:56
-                        </h6>
-                      </td>
-                      <td>
-                        <a href="#!" class="badge bg-theme-bg-2 text-white text-[12px] mx-2">Reject</a>
-                        <a href="#!" class="badge bg-theme-bg-1 text-white text-[12px]">Approve</a>
-                      </td>
-                    </tr>
-
-                    <tr class="unread">
-                      <td>
-                        <img class="rounded-full max-w-10" style="width: 40px" src="assets/images/user/avatar-2.jpg"
-                          alt="activity-user" />
-                      </td>
-                      <td>
-                        <h6 class="mb-1">Albert Andersen</h6>
+                        <h6 class="mb-1"><?php echo $resultado[
+                            "nombre_escritor"
+                        ] .
+                            " " .
+                            $resultado["apellido"]; ?></h6>
                         <p class="m-0">Lorem Ipsum is simply dummy text of…</p>
                       </td>
                       <td>
                         <h6 class="text-muted">
                           <i class="fas fa-circle text-success text-[10px] ltr:mr-4 rtl:ml-4"></i>
-                          21 July 12:56
-                        </h6>
+                          <?= date(
+                              "d-m-Y",
+                              strtotime($resultado["fecha_nacimiento"]),
+                          ) ?></h6>
                       </td>
                       <td>
                         <a href="#!" class="badge bg-theme-bg-2 text-white text-[12px] mx-2">Reject</a>
                         <a href="#!" class="badge bg-theme-bg-1 text-white text-[12px]">Approve</a>
                       </td>
                     </tr>
+                    <?php }
+                    ?>
 
                   </tbody>
                 </table>
               </div>
             </div>
           </div>
-       
+
         </div>
 
       </div>

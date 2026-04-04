@@ -3,6 +3,7 @@
   data-pc-theme="light">
 
 <!-- [Head] start -->
+
 <head>
   <?php
   include_once "include/head.php";
@@ -294,7 +295,7 @@
       <div class="page-header">
         <div class="page-block">
           <div class="page-header-title">
-           
+
           </div>
           <ul class="breadcrumb">
             <li class="breadcrumb-item"><a href="index.php">Incio</a></li>
@@ -329,14 +330,13 @@
                     <th>Escritor</th>
                     <th>Editorial</th>
                     <th>Existencia</th>
-                    <th>Precio</th>                    
+                    <th>Precio</th>
                     <th>Acciones</th>
                   </tr>
                 </thead>
                 <tbody>
 
-                  <?php                  
-
+                  <?php
                   $sql = $conexion->query("SELECT * FROM libros
 						            INNER JOIN escritores ON libros.id_escritor = escritores.id_escritor
 						            INNER JOIN editorial ON libros.id_editorial  = editorial.id_editorial
@@ -346,41 +346,64 @@
                   while ($resultado = $sql->fetch_assoc()) { ?>
 
                   <tr>
-                    <td><?php echo $resultado["id_libro"]; ?></td>
-                    <td><?php echo $resultado["titulo"]; ?></td>
-                    <td><?php echo $resultado["isbn"]; ?></td>
-                    <td><?php echo $resultado["fecha_publicacion"]; ?></td>
-                    <td><?php echo $resultado["nombre_escritor"] . " " .$resultado["apellido"]; ?></td>
-                    <td><?php echo $resultado["nombre_editorial"]; ?></td>
                     <td>
-                      <?php
-                        if($resultado["existencias"] >= 1){
-                          echo "<span class='badge bg-success'>Disponible</span>";
-                        } else {
-                          echo "<span class='badge bg-danger'>Prestado</span>";
-                        }
-                      ?>
+                      <?php echo $resultado["id_libro"]; ?>
                     </td>
-                    <!-- <td><?php //echo $resultado["existencias"]; ?></td> -->
-                    <td><?php echo '$ '. $resultado["precio"] . ".00"; ?></td>
-                    
                     <td>
-                      <a href="editar_libro.php?id_libro=<?php echo $resultado['id_libro'] ?>" class="btn btn-warning">
+                      <?php echo $resultado["titulo"]; ?>
+                    </td>
+                    <td>
+                      <?php echo $resultado["isbn"]; ?>
+                    </td>
+                    <td>
+                      <?php echo $resultado["fecha_publicacion"]; ?>
+                    </td>
+                    <td>
+                      <?php echo $resultado["nombre_escritor"] .
+                          " " .
+                          $resultado["apellido"]; ?>
+                    </td>
+                    <td>
+                      <?php echo $resultado["nombre_editorial"]; ?>
+                    </td>
+                    <td>
+                      <?php if ($resultado["existencias"] >= 1) {
+                          echo "<span class='badge bg-success'>Disponible</span>";
+                      } else {
+                          echo "<span class='badge bg-danger'>Prestado</span>";
+                      } ?>
+                    </td>
+                    <!-- <td><?php
+                      //echo $resultado["existencias"];
+                      ?></td> -->
+                    <td>
+                      <?php echo '$ ' . $resultado["precio"] . ".00"; ?>
+                    </td>
+
+                    <td>
+                      <a href="editar_libro.php?id_libro=<?php echo $resultado[
+                          "id_libro"
+                      ]; ?>"
+                        class="badge bg-success-700 text-white">
                         <i class="fa-solid fa-pencil"></i>
                       </a>
-                      <a href="delete_libros.php?id_libro=<?php echo $resultado['id_libro'] ?>" class="btn btn-danger">
+                      &nbsp; | &nbsp;
+                      <a href="delete_libros.php?id_libro=<?php echo $resultado[
+                          "id_libro"
+                      ]; ?>"
+                        class="badge bg-danger-600 text-white">
                         <i class="fa-solid fa-trash"></i>
                       </a>
-                    </td
-                  </tr>
-                  
-                  <?php } ?>
-                 
+                    </td </tr>
+
+                    <?php }
+                  ?>
+
                 </tbody>
               </table>
             </div>
           </div>
-          
+
         </div>
         <!-- [ sample-page ] end -->
       </div>

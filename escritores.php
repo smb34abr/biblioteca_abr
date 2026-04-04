@@ -6,8 +6,8 @@
 
 <head>
   <?php
-    include_once('include/head.php');
-    include_once('config/conexion.php');
+  include_once "include/head.php";
+  include_once "config/conexion.php";
   ?>
 </head>
 <!-- [Head] end -->
@@ -27,7 +27,7 @@
   <!-- [ Pre-loader ] End -->
 
   <!-- [ Sidebar Menu ] start -->
-  <?php require_once('include/menu.php'); ?>
+  <?php require_once "include/menu.php"; ?>
   <!-- [ Sidebar Menu ] end -->
 
   <!-- [ Header Topbar ] start -->
@@ -297,7 +297,7 @@
       <div class="page-header">
         <div class="page-block">
           <div class="page-header-title">
-            
+
           </div>
           <ul class="breadcrumb">
             <li class="breadcrumb-item"><a href="index.php">Incio</a></li>
@@ -326,7 +326,7 @@
               <table id="example" class="display">
                 <thead>
                   <tr>
-                    <th>#</th>                    
+                    <th>#</th>
                     <th>Nombre</th>
                     <th>Nacionalidad</th>
                     <th>Fecha Nacimiento</th>
@@ -335,34 +335,38 @@
                 <tbody>
 
                   <?php
-                    //include_once("modelos/conexion.php");
-                    $sql = $conexion->query("SELECT * FROM escritores");
+                  //include_once("modelos/conexion.php");
+                  $sql = $conexion->query("SELECT * FROM escritores");
 
-                    while($datos = $sql->fetch_object()){ 
-                ?>
+                  while ($datos = $sql->fetch_object()) { ?>
 
                   <tr>
                     <td>
-                      <?= $datos->id_escritor; ?>
-                    </td>                    
-                    <td>
-                      <?= $datos->nombre_escritor. ' '. $datos->apellido; ?>
+                      <?= $datos->id_escritor ?>
                     </td>
                     <td>
-                      <?= $datos->nacionalidad; ?>
+                      <?= $datos->nombre_escritor . " " . $datos->apellido ?>
                     </td>
                     <td>
-                      <?= date("d-m-Y", strtotime($datos->fecha_nacimiento)); ?>
+                      <?= $datos->nacionalidad ?>
+                    </td>
+                    <td>
+                      <?= date("d-m-Y", strtotime($datos->fecha_nacimiento)) ?>
                     </td>
 
                     <td>
-                      <a href="editar_libro.php?id_libro=<?php echo $resultado['id_libro'] ?>"
-                        class="btn btn-warning"><i class="fa-solid fa-pencil"></i></a>
-                      <a href="delete_libros.php?id_libro=<?php echo $resultado['id_libro'] ?>"
-                        class="btn btn-danger"><i class="fa-solid fa-trash"></i></a>
+                      <a href="editar_libro.php?id_libro=<?php echo $resultado[
+                          "id_libro"
+                      ]; ?>"
+                        class="badge bg-success-700 text-white"><i class="fa-solid fa-pencil"></i></a>
+                      <a href="delete_libros.php?id_libro=<?php echo $resultado[
+                          "id_libro"
+                      ]; ?>"
+                        class="badge bg-danger-600 text-white"><i class="fa-solid fa-trash"></i></a>
                     </td
                   </tr>
-                    <?php } ?>
+                    <?php }
+                  ?>
 
                 </tbody>
               </table>
@@ -398,7 +402,7 @@
   </footer>
 
   <!-- Required Js -->
-  <?php require_once('include/footer.php'); ?>
+  <?php require_once "include/footer.php"; ?>
 
   <div class="floting-button fixed bottom-[50px] right-[30px] z-[1030]">
   </div>

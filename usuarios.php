@@ -6,8 +6,8 @@
 
 <head>
   <?php
-  include_once('include/head.php');
-  include_once('config/conexion.php');
+  include_once "include/head.php";
+  include_once "config/conexion.php";
   ?>
 </head>
 <!-- [Head] end -->
@@ -27,7 +27,7 @@
   <!-- [ Pre-loader ] End -->
 
   <!-- [ Sidebar Menu ] start -->
-  <?php require_once('include/menu.php'); ?>
+  <?php require_once "include/menu.php"; ?>
   <!-- [ Sidebar Menu ] end -->
 
   <!-- [ Header Topbar ] start -->
@@ -340,29 +340,37 @@
 
                   <?php
                   //require_once('config/conexion.php');
-                  
+
                   $sql = $conexion->query("SELECT * FROM usuarios");
                   /*INNER JOIN escritores ON libros.id_escritor = escritores.id_escritor
-                  INNER JOIN editorial ON libros.id_editorial  = editorial.id_editorial*/
+                   INNER JOIN editorial ON libros.id_editorial  = editorial.id_editorial*/
 
-
-                  while ($resultado = $sql->fetch_assoc()) {
-                    ?>
+                  while ($resultado = $sql->fetch_assoc()) { ?>
                     <tr>
-                      <td><?php echo $resultado['id_usuario']; ?></td>
-                      <td><?php echo $resultado['nombre'] . ' ' . $resultado['apellido']; ?></td>
-                      <td><?php echo date("d-m-Y", strtotime($resultado['fecha_nacimiento'])); ?></td>
-                      <td><?php echo $resultado['email'] ?></td>
-                      <td><?php echo $resultado['telefono'] ?></td>
-                      <td><?php echo $resultado['direccion'] ?></td>
+                      <td><?php echo $resultado["id_usuario"]; ?></td>
+                      <td><?php echo $resultado["nombre"] .
+                          " " .
+                          $resultado["apellido"]; ?></td>
+                      <td><?php echo date(
+                          "d-m-Y",
+                          strtotime($resultado["fecha_nacimiento"]),
+                      ); ?></td>
+                      <td><?php echo $resultado["email"]; ?></td>
+                      <td><?php echo $resultado["telefono"]; ?></td>
+                      <td><?php echo $resultado["direccion"]; ?></td>
                       <td>
-                        <a href="editar_usuario.php?id_usuario=<?php echo $resultado['id_usuario'] ?>"
-                          class="btn btn-warning"><i class="fa-solid fa-pencil"></i></a>
-                        <a href="delete_usuario.php?id_usuario=<?php echo $resultado['id_usuario'] ?>"
-                          class="btn btn-danger"><i class="fa-solid fa-trash"></i></a>
+                        <a href="editar_usuario.php?id_usuario=<?php echo $resultado[
+                            "id_usuario"
+                        ]; ?>"
+                          class="badge bg-success-700 text-white"><i class="fa-solid fa-pencil"></i></a>
+                        <a href="delete_usuario.php?id_usuario=<?php echo $resultado[
+                            "id_usuario"
+                        ]; ?>"
+                          class="badge bg-danger-600 text-white"><i class="fa-solid fa-trash"></i></a>
                       </td>
                     </tr>
-                  <?php } ?>
+                  <?php }
+                  ?>
                 </tbody>
               </table>
             </div>
@@ -396,7 +404,7 @@
   </footer>
 
   <!-- Required Js -->
-  <?php require_once('include/footer.php'); ?>
+  <?php require_once "include/footer.php"; ?>
 
   <div class="floting-button fixed bottom-[50px] right-[30px] z-[1030]">
   </div>

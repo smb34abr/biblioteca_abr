@@ -336,7 +336,6 @@
                 <tbody>
 
                   <?php
-
                   $sql = $conexion->query("
                     SELECT * FROM prestamos
                     INNER JOIN libros ON prestamos.id_libro = libros.id_libro
@@ -347,22 +346,42 @@
                     <tr>
                       <td><?php echo $resultado["id_prestamo"]; ?></td>
                       <td><?php echo $resultado["titulo"]; ?></td>
-                      <td><?php echo $resultado["nombre"] . " " . $resultado["apellido"]; ?></td>
-                      <td><?php echo date("d-m-Y", strtotime($resultado["fecha_prestamo"])); ?></td>
-                      <td><?php echo date("d-m-Y", strtotime($resultado["fecha_devolucion_prevista"])); ?></td>
-                      <td><?php echo date("d-m-Y", strtotime($resultado["fecha_devolucion_prevista"])); ?></td>
-                      <td><?php echo date("d-m-Y - h:i:s", strtotime($resultado["fecha_capturada"])); ?></td>
+                      <td><?php echo $resultado["nombre"] .
+                          " " .
+                          $resultado["apellido"]; ?></td>
+                      <td><?php echo date(
+                          "d-m-Y",
+                          strtotime($resultado["fecha_prestamo"]),
+                      ); ?></td>
+                      <td><?php echo date(
+                          "d-m-Y",
+                          strtotime($resultado["fecha_devolucion_prevista"]),
+                      ); ?></td>
+                      <td><?php echo date(
+                          "d-m-Y",
+                          strtotime($resultado["fecha_devolucion_real"]),
+                      ); ?></td>
+                      <td><?php echo date(
+                          "d-m-Y - h:i:s",
+                          strtotime($resultado["fecha_captura"]),
+                      ); ?></td>
 
                       <td>
-                        <a href="editar_libro.php?id_libro=<?php echo $resultado['id_libro'] ?>" class="btn btn-warning">
+                        <a href="editar_libro.php?id_libro=<?php echo $resultado[
+                            "id_libro"
+                        ]; ?>" class="badge bg-success-700 text-white">
                           <i class="fa-solid fa-pencil"></i>
                         </a>
-                        <a href="delete_libros.php?id_libro=<?php echo $resultado['id_libro'] ?>" class="btn btn-danger">
+                        <a href="delete_libros.php?id_libro=<?php echo $resultado[
+                            "id_libro"
+                        ]; ?>" class="badge bg-danger-600 text-white">
                           <i class="fa-solid fa-trash"></i>
                         </a>
-                      </td </tr>
+                      </td
+                    </tr>
 
-                    <?php } ?>
+                    <?php }
+                  ?>
 
                 </tbody>
               </table>
